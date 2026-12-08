@@ -1,89 +1,133 @@
 AUTOMATA TITLE 'WORD/CHAR COUNTER'
 AUTOMATA CSECT
+         YREGS
 *--------------------------------------------------------------------*
-*        startup                                                     *
+*        STARTUP                                                     *
 *--------------------------------------------------------------------*
 BEGIN    SAVE  (R14,R12)
-         USING BEGIN,R15
+         LR    R12,R15
+         USING BEGIN,R12
          ST    R13,SAVEAREA+4
-         LA    R13,SAVEAREA
-         OPEN  (INFILE,(INPUT))
+         LA    R14,SAVEAREA
+         ST    R14,8(,R13)
+         LR    R13,R14
+         OPEN  (INFILE,(INPUT),OUTFILE,(OUTPUT))
          SR    R6,R6 NUMBER OF CHARACTER
          SR    R7,R7 NUMBER OF WORD
          EJECT
 *--------------------------------------------------------------------*
-*        program code                                                *
+*        PROGRAM CODE                                                *
 *--------------------------------------------------------------------*
 LOOP     GET   INFILE
-         LR    R3,R1 
-         LR    R4,R3 
+         LR    R3,R1 BACKUP FOR ARITHMECTIC 
+         LR    R4,R3 POINTER TO STRING (USED IN TRT)
          LA    R5,80 LREC = 80
-         LA    R8,BET_TAB
+         LA    R8,BET_TAB CURRENT TABLE
+         LA    R9,IN_TAB REFERENCE ADDRESS FOR IN_TAB
 *--------------------------------------------------------------------*
-*        table parsing                                               *
+*        TABLE PARSING                                               *
 *--------------------------------------------------------------------*
 LOOP_TRT LTR   R5,R5 HAS ANY MORE CONTENT?
-         BZ    LOOP
-         EX    R5,DYNA_TRT
+         BZ    LOOP  GET LINE
+         LR    R10,R5
+         BCTR  R10,0 L-1
+         XR    R2,R2 
+         EX    R10,DYNA_TRT
+         JZ    END_REC
+*
+         LR    R4,R1 NEWEST POSITION
+         SR    R1,R3 GET HOW MANY BYTES MOVED
+         SR    R5,R1 DECREMENT THE TOTAL CHARACTERS
+         AR    R6,R1 ADD CHARACTERS
+         LR    R3,R4 NEW START
+         CRJNE R8,R9,ADD_WORD IS IN_TAB? NO, ADD WORD AND CHANGE
+*
+         LA    R8,BET_TAB CHANGE BECAUSE WE ARE USING IN_TAB
+         J     LOOP_TRT
+*
+ADD_WORD A     R7,=F'1'
+         LA    R8,IN_TAB
+         J     LOOP_TRT
+END_REC  AR    R6,R5
+         J     LOOP
          EJECT
 DYNA_TRT TRT   0(0,R4),(R8)
-*--------------------------------------------------------------------*
-*        exit                                                        *
-*--------------------------------------------------------------------*
-EOF_EXIT CLOSE  (INFILE)
-         L      13,SAVEAREA+4
-         SR     R15,R15
-         RETURN (R14,R12),RC=(R15)           
+*---------------------------------------------------------------------*
+*        EXIT                                                         *
+*---------------------------------------------------------------------*
+EOF_EXIT CLOSE (INFILE)
+*
+         CVD   R6,DWORD CONVERT TO DECIMAL
+         UNPK  OUT_CHAR,DWORD
+         OI    OUT_CHAR+7,X'F0'
+*
+         CVD   R7,DWORD
+         UNPK  OUT_WORD,DWORD
+         OI    OUT_WORD+7,X'F0'
+*
+         PUT   OUTFILE,F_STRING
+         CLOSE (OUTFILE)
+         L     R13,SAVEAREA+4
+         SR    R15,R15
+         RETURN (R14,R12),RC=(R15)
          EJECT
 *--------------------------------------------------------------------*
-*        storage and constant definitions                            *
+*        STORAGE AND CONSTANT DEFINITIONS                            *
 *--------------------------------------------------------------------*
 SAVEAREA DS    18F
+DWORD    DS    D
 INFILE   DCB   DDNAME=INFILE,                                          X
                DSORG=PS,                                               X
-               MACRF=(GL),                                             X
+               MACRF=GL,                                               X
                EODAD=EOF_EXIT
 OUTFILE  DCB   DDNAME=OUTFILE,                                         X
                DSORG=PS,                                               X
-               MACRF=PM                                                X
-               RECFM=FB                                                X
+               MACRF=PM,                                               X
+               RECFM=FB,                                               X
                LRECL=80
          LTORG
          EJECT
 *--------------------------------------------------------------------*
-*        tables                                                      *
+*        TABLES                                                      *
 *--------------------------------------------------------------------*
-BET_TAB  DC    X256'00'
+BET_TAB  DC    256X'00'
          ORG   BET_TAB+C'a'
-         DC    X9'01'
+         DC    9X'01'
          ORG   BET_TAB+C'j'
-         DC    X9'01'
+         DC    9X'01'
          ORG   BET_TAB+C's'
-         DC    X8'01'
+         DC    8X'01'
          ORG   BET_TAB+C'A'
-         DC    X9'01'
+         DC    9X'01'
          ORG   BET_TAB+C'J'
-         DC    X9'01'
+         DC    9X'01'
          ORG   BET_TAB+C'S'
-         DC    X8'01'
+         DC    8X'01'
          ORG   BET_TAB+C'0'
-         DC    X10'01'
+         DC    10X'01'
          ORG   
-IN_TAB   DC    X256'01'
+IN_TAB   DC    256X'01'
          ORG   IN_TAB+C'a'
-         DC    X9'00'
+         DC    9X'00'
          ORG   IN_TAB+C'j'
-         DC    X9'00'
+         DC    9X'00'
          ORG   IN_TAB+C's'
-         DC    XL8'00'
+         DC    8X'00'
          ORG   IN_TAB+C'A'
-         DC    X9'00'
+         DC    9X'00'
          ORG   IN_TAB+C'J'
-         DC    X9'00'
+         DC    9X'00'
          ORG   IN_TAB+C'S'
-         DC    X8'00'
+         DC    8X'00'
          ORG   IN_TAB+C'0'
-         DC    X10'00'
-         ORG   
-         YREGS
-         END   AUTOMATA                                                
+         DC    10X'00'
+         ORG
+*--------------------------------------------------------------------*
+*        FORMAT
+*--------------------------------------------------------------------*
+F_STRING DC    C'WORDS: '
+OUT_WORD DS    CL8
+         DC    C' .CHARS: '
+OUT_CHAR DS    CL8
+         DC    (80-(*-F_STRING))C' '
+         END   AUTOMATA

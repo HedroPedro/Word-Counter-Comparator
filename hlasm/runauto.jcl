@@ -5,6 +5,6 @@
 //STEPLIB  DD DSN=&SYSUID..LOAD,DISP=SHR
 //INFILE   DD *
 HELLO WORLD!
-/*                                         
+/*
+//OUTFILE  DD SYSOUT=* 
 //SYSPRINT DD SYSOUT=*
-
