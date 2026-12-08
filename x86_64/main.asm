@@ -99,7 +99,7 @@ automata:
 	.body:
 		mov rcx, between_words
 		cmp sil, '0'
-		cmovae rcx, qword[a1]
+		cmovae rcx, r9
 		cmp sil, '9'
 		cmova rcx, qword[a3]
 		cmp sil, 'A'
@@ -226,7 +226,7 @@ _start:
 	xor r9, r9
 	mov rdx, PROT_READ
 	mov r8, [rsp]
-  mov r10, MAP_SHARED
+    mov r10, MAP_SHARED
 	mov rax, 9
 	syscall
 	test rax, rax
