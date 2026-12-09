@@ -51,7 +51,7 @@ ADD_WORD A     R7,=F'1'
 END_REC  AR    R6,R5 ADD THE REMAING CONTENT
          J     LOOP
          EJECT
-DYNA_TRT TRT   0(0,R4),(R8)
+DYNA_TRT TRT   0(0,R4),0(R8)
 *---------------------------------------------------------------------*
 *        EXIT                                                         *
 *---------------------------------------------------------------------*
@@ -68,7 +68,7 @@ EOF_EXIT CLOSE (INFILE)
          PUT   OUTFILE,F_STRING
          CLOSE (OUTFILE)
          L     R13,SAVEAREA+4
-         RETURN (14,12),RC=0
+         RETURN (14,R12),RC=0
          EJECT
 *--------------------------------------------------------------------*
 *        STORAGE AND CONSTANT DEFINITIONS                            *
