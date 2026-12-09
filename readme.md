@@ -1,0 +1,42 @@
+> Word Counter In Two Architectures
+
+This repository implements a Word Counter for two different architectures
+
+This code implements the following automaton:
+```
+┌───────────────────────────────────────────┐
+│                                           │
+│              1         1    ┌┐1           │
+│        >a0 ─────> a1 ─────> a2            │
+│          │       2│^        │             │
+│          │   2    v│1       │2            │
+│          └──────> a3 <──────┘             │
+│                   └┘2                     │
+│                                           │
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+```
+
+1. Alphanumeric
+2. Non-alphanumeric
+
+# Requirements
+## HLASM
+- HLASM
+- JES2 or JES3
+## For x86-64
+- Linux enviroment
+- nasm
+- ld
+- make
+
+# Instructions
+## HLASM
+- Upload the both files
+- Edit the JCL to suit your enviroment
+- Run the job
+## x86-64
+- Run `make`, it will assemble and link with the name **main**
+- `./main <file>`
+
+# License
+The code is in MIT LICENSE check [LICENSE](LICENSE) for more information
