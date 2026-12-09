@@ -25,9 +25,6 @@ bits 64
 %endmacro
 
 section .data
-	a1: dq new_word
-	a2: dq inside_word
-	a3: dq between_words
 	args_err: db 'Try calling ./main <file>', ENDL
 	open_err: db 'NOT ABLE TO OPEN FILE: ', 0
 	mmap_err: db 'MMAP ERROR', ENDL
@@ -91,6 +88,9 @@ print_uint:
 ; rdx - character counter
 automata:
 	push rcx
+	mov r9,  new_word
+	mov r10, inside_word
+	mov r11, between_words
 	xor rax, rax
 	xor rdx, rdx
 	movzx esi, byte[rdi]
@@ -101,15 +101,15 @@ automata:
 		cmp sil, '0'
 		cmovae rcx, r9
 		cmp sil, '9'
-		cmova rcx, qword[a3]
+		cmova rcx, r11
 		cmp sil, 'A'
-		cmovae rcx, qword[a1]
+		cmovae rcx, r9
 		cmp sil, 'Z'
-		cmova rcx, qword[a3]
+		cmova rcx, r11
 		cmp sil, 'a'
-		cmovae rcx, qword[a1]
+		cmovae rcx, r9
 		cmp sil, 'z'
-		cmova rcx, qword[a3]
+		cmova rcx, r11
 
 		jmp rcx
 end_automata:
@@ -126,17 +126,17 @@ new_word:
 	.body:
 	mov rcx, between_words
 	cmp sil, '0'
-	cmovae rcx, qword[a2]
+	cmovae rcx, r10
 	cmp sil, '9'
-	cmova rcx, qword[a3]
+	cmova rcx, r11
 	cmp sil, 'A'
-	cmovae rcx, qword[a2]
+	cmovae rcx, r10
 	cmp sil, 'Z'
-	cmova rcx, qword[a3]
+	cmova rcx, r11
 	cmp sil, 'a'
-	cmovae rcx, qword[a2]
+	cmovae rcx, r10
 	cmp sil, 'z'
-	cmova rcx, qword[a3]
+	cmova rcx, r11
 	
 	jmp rcx
 
@@ -149,17 +149,17 @@ inside_word:
 	.body:
 	mov rcx, between_words
 	cmp sil, '0'
-	cmovae rcx, qword[a2]
+	cmovae rcx, r10
 	cmp sil, '9'
-	cmova rcx, qword[a3]
+	cmova rcx, r11
 	cmp sil, 'A'
-	cmovae rcx, qword[a2]
+	cmovae rcx, r10
 	cmp sil, 'Z'
-	cmova rcx, qword[a3]
+	cmova rcx, r11
 	cmp sil, 'a'
-	cmovae rcx, qword[a2]
+	cmovae rcx, r10
 	cmp sil, 'z'
-	cmova rcx, qword[a3]
+	cmova rcx, r11
 
 	jmp rcx
 
@@ -172,17 +172,17 @@ between_words:
 	.body:
 	mov rcx, between_words
 	cmp sil, '0'
-	cmovae rcx, qword[a1]
+	cmovae rcx, r9
 	cmp sil, '9'
-	cmova rcx, qword[a3]
+	cmova rcx, r11
 	cmp sil, 'A'
-	cmovae rcx, qword[a1]
+	cmovae rcx, r9
 	cmp sil, 'Z'
-	cmova rcx, qword[a3]
+	cmova rcx, r11
 	cmp sil, 'a'
-	cmovae rcx, qword[a1]
+	cmovae rcx, r9
 	cmp sil, 'z'
-	cmova rcx, qword[a3]
+	cmova rcx, r11
 
 	jmp rcx
 
