@@ -4,7 +4,7 @@ AUTOMATA CSECT
 *--------------------------------------------------------------------*
 *        STARTUP                                                     *
 *--------------------------------------------------------------------*
-BEGIN    SAVE  (R14,R12)
+BEGIN    SAVE  (14,12)
          LR    R12,R15
          USING BEGIN,R12
          ST    R13,SAVEAREA+4
@@ -33,7 +33,7 @@ LOOP_TRT LTR   R5,R5 HAS ANY MORE CONTENT?
          BCTR  R10,0 L-1
          XR    R2,R2 
          EX    R10,DYNA_TRT
-         JZ    END_REC
+         JZ    END_REC END OF RECORD WITHOUT CHANGING STATES
 *
          LR    R4,R1 NEWEST POSITION
          SR    R1,R3 GET HOW MANY BYTES MOVED
@@ -48,7 +48,7 @@ LOOP_TRT LTR   R5,R5 HAS ANY MORE CONTENT?
 ADD_WORD A     R7,=F'1'
          LA    R8,IN_TAB
          J     LOOP_TRT
-END_REC  AR    R6,R5
+END_REC  AR    R6,R5 ADD THE REMAING CONTENT
          J     LOOP
          EJECT
 DYNA_TRT TRT   0(0,R4),(R8)
@@ -68,8 +68,7 @@ EOF_EXIT CLOSE (INFILE)
          PUT   OUTFILE,F_STRING
          CLOSE (OUTFILE)
          L     R13,SAVEAREA+4
-         SR    R15,R15
-         RETURN (R14,R12),RC=(R15)
+         RETURN (14,12),RC=0
          EJECT
 *--------------------------------------------------------------------*
 *        STORAGE AND CONSTANT DEFINITIONS                            *
@@ -127,7 +126,7 @@ IN_TAB   DC    256X'01'
 *--------------------------------------------------------------------*
 F_STRING DC    C'WORDS: '
 OUT_WORD DS    CL8
-         DC    C' .CHARS: '
+         DC    C'. CHARS: '
 OUT_CHAR DS    CL8
          DC    (80-(*-F_STRING))C' '
          END   AUTOMATA
