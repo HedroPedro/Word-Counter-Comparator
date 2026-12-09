@@ -119,10 +119,10 @@ end_automata:
 new_word:
 	inc rdi
 	inc rax
+	inc rdx
 	movzx esi, byte[rdi]
 	test sil, sil
 	jz end_automata
-	inc rdx
 	.body:
 	mov rcx, between_words
 	cmp sil, '0'
