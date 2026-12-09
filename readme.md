@@ -31,7 +31,7 @@ This code implements the following automaton:
 
 # Instructions
 ## HLASM
-- Upload the both files
+- Upload both files to your mainframe
 - Edit the JCL to suit your enviroment
 - Run the job
 ## x86-64
