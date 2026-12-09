@@ -142,10 +142,10 @@ new_word:
 
 inside_word:
 	inc rdi
+	inc rdx
 	movzx esi, byte[rdi]
 	test sil, sil
 	jz end_automata
-	inc rdx
 	.body:
 	mov rcx, between_words
 	cmp sil, '0'
@@ -165,10 +165,10 @@ inside_word:
 
 between_words:
 	inc rdi
+	inc rdx
 	movzx esi, byte[rdi]
 	test sil, sil
 	jz end_automata
-	inc rdx
 	.body:
 	mov rcx, between_words
 	cmp sil, '0'
