@@ -1,4 +1,5 @@
 x86_64/*.o
 x86_64/main
+risc_v/main
+risc_v/*.o
 *.yaml
-
