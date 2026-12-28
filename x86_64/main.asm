@@ -238,7 +238,7 @@ _start:
 	pop rdi
 	close_fp rdi
 	mov rdi, STDOUT_FILENO
-	call exit
+	jmp exit
 	.call_automata:
 	push rax
 	mov rdi, rax
@@ -279,4 +279,4 @@ _start:
 	pop rdi
 	close_fp rdi
 	xor rdi, rdi
-	call exit
+	jmp exit
