@@ -1,4 +1,4 @@
-> Word Counter In Two Architectures
+> Word Counter In Three Architectures
 
 This repository implements a Word Counter for two different architectures
 
