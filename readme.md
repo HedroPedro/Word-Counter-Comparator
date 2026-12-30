@@ -1,6 +1,6 @@
 > Word Counter In Three Architectures
 
-This repository implements a Word Counter for two different architectures
+This repository implements a Word Counter for three different architectures
 
 This code implements the following automaton:
 ```
