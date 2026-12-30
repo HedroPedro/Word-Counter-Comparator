@@ -28,6 +28,11 @@ This code implements the following automaton:
 - nasm
 - ld
 - make
+## For RISCV-32
+- Linux enviroment
+- gnu as
+- ld
+- make
 
 # Instructions
 ## HLASM
@@ -37,6 +42,9 @@ This code implements the following automaton:
 ## x86-64
 - Run `make`, it will assemble and link with the name **main**
 - `./main <file>`
+## RISCV-32
+- Run `make`, it will assemble and link with the name **main**
+- `./main <file>` or `qemu-riscv32 main <file>`
 
 # License
 The code is in MIT LICENSE check [LICENSE](LICENSE) for more information
